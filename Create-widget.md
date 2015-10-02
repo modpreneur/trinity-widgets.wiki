@@ -12,7 +12,7 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
          }
     }
 
-## Nastavení: 
+## Zaregistrování: 
 
     // services.yml
     necktie.last_added_products:
@@ -24,6 +24,8 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
     // vypsaní widgetu v twigu.
     {{ renderWidget('widget_name') }}
     
+
+##Nastavení:
 
 ###Titulek widgetu: 
 
