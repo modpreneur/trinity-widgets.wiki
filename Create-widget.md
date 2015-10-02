@@ -112,7 +112,7 @@ Speciální widget pro grafy (Google charts).
 
 widgetScript je sekce s javascriptem, který je dobré si upravit dle vlastních požadavků. 
 
- {% block widgetScript %}
+    {% block widgetScript %}
         <script>
             google.load("visualization", "1.1", {packages: ["corechart"]});
             google.setOnLoadCallback(drawChart);
