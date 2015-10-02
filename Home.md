@@ -2,6 +2,8 @@
 
 Tvorba widgetů pro Trinity Admin. 
 
+[Vytvoření widgetů](Create-widget)
+
 ## Základní typy widgetů:
 * AbstractWidget - Předek všech widgetů. 
 * TableWidget - Widgety vypisující data v tabulce.
