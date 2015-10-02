@@ -3,7 +3,7 @@ Dashboard je soupis uživatelských widgetů, které si může uživatel nastavi
 
 ![Dashboard](https://github.com/modpreneur/trinity-widgets/blob/dev/dashboard.png)
 
-Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako "dashboard". 
+Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako "dashboard". Takto registrované widgety se pak zobrazí v nabídce na hlavní stránce, kde si je uživatel může zakliknout a zobrazit. 
 
     // Custom_Widget.php
     protected $type = "dashboard"; 
