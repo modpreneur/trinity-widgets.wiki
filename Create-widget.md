@@ -44,9 +44,9 @@ Custom šablona pro widget, která by měla dědit z widget layoutu.
 
 ####Widget layout:
 
-* widget_layout.html.twig  - obecní šablona
-* widget_table_layout.html.twig - šablona pro tabulky
-* widget_chart_layout.html.twig - šablona pro grafy
+* `widget_layout.html.twig ` - obecní šablona
+* `widget_table_layout.html.twig` - šablona pro tabulky
+* `widget_chart_layout.html.twig` - šablona pro grafy
 
 ###Rozšíření Widgetů:
 
