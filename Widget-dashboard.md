@@ -10,3 +10,6 @@ Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako "
 ###Dashboard layout:
 
 * dashboard.html.twig
+
+###Mazatelné widgety:
+Třída s widgetem musí registrovat interface IRemovable. 
