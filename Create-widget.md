@@ -3,9 +3,12 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
 
     // LastProducts.php
     class LastProducts extends TableWidget{
-        protected $name = "last_added_products"; // Každý widget musí mít definován název !!!
+       
+        // Každý widget musí mít definován název !!!
+        protected $name = "last_added_products"; 
 
-        protected $template = "@NecktieAdmin/Widgets/lastAddedProducts.html.twig"; // pokud použijeme vlastní šablonu, tak daná šablona musí dědit minimálně z: "TrinityWidgetsBundle::widget_table_layout.html.twig"
+        // pokud použijeme vlastní šablonu, tak daná šablona musí dědit minimálně z: "TrinityWidgetsBundle::widget_table_layout.html.twig"
+        protected $template = "@NecktieAdmin/Widgets/lastAddedProducts.html.twig"; 
  
          public function buildWidget( array $attributes = [ ] ){
            // konfigurace widgetu - čary mary tu.
