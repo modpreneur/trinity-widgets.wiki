@@ -1,5 +1,5 @@
 ## Vytvoření widgetu:
-Widget je v základu třída, která je zadefinována v konfiguraci. 
+Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefinována v konfiguraci. 
 
     // LastProducts.php
     class LastProducts extends TableWidget{
