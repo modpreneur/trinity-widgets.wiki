@@ -68,7 +68,7 @@ Speciální widget pro vykreslování tabulkových widgetů.
         $this->setData($users);
     }
 
-**Vykreslování **
+**Vykreslování**
 
 Extend šablony: {% extends "TrinityWidgetsBundle::widget_table_layout.html.twig" %}
 
