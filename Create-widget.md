@@ -11,7 +11,9 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
            // konfigurace widgetu - čary mary tu.
          }
     }
-    
+
+## Nastavení: 
+
     // services.yml
     necktie.last_added_products:
        class: Necktie\AdminBundle\Widgets\DashboardWidgets\LastProducts
