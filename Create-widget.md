@@ -48,7 +48,6 @@ Custom šablona pro widget, která by měla dědit z widget layoutu.
 * widget_table_layout.html.twig - šablona pro tabulky
 * widget_chart_layout.html.twig - šablona pro grafy
 
-
 ###Rozšíření Widgetů:
 
 ####Widget Table (TableWidget):
@@ -56,7 +55,6 @@ Speciální widget pro vykreslování tabulkových widgetů.
    
     $this->addColum("column", "column_name", "width");
     $this->setData(array);
-
 
     public function buildTable( array $attributes = [ ] )
     {
@@ -70,9 +68,9 @@ Speciální widget pro vykreslování tabulkových widgetů.
 
 **Vykreslování**
 
-Extend šablony: {% extends "TrinityWidgetsBundle::widget_table_layout.html.twig" %}
+Extend šablony: `{% extends "TrinityWidgetsBundle::widget_table_layout.html.twig" %}`
 
-Definice sloupce: {% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock %}
+Definice sloupce: `{% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock %}`
 
 Dostupné proměnné: value, row (entita)
 
