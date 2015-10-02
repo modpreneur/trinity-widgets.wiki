@@ -27,30 +27,31 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
 
 ##Nastavení:
 
-###Titulek widgetu: 
+####Titulek widgetu: 
 Titulek widgetu se zobrazí v záhlaví widgetu (viz layout widgetu)
 
     protected $title = "Last added products";
 
-###Typ widgetu:
+####Typ widgetu:
 Typ widgetu definuje, kde se zobrazí.
 
     protected $type = "dashboard";
 
-###Template:
+####Template:
 Custom šablona pro widget, která by měla dědit z widget layoutu. 
 
      protected $template = "path/file.html.twig"
 
-###Widget layout:
+####Widget layout:
 
 * widget_layout.html.twig  - obecní šablona
 * widget_table_layout.html.twig - šablona pro tabulky
 * widget_chart_layout.html.twig - šablona pro grafy
 
 
+###Rozšíření Widgetů:
 
-###Widget Table (TableWidget):
+####Widget Table (TableWidget):
 Speciální widget pro vykreslování tabulkových widgetů.
    
     $this->addColum("column", "column_name", "width");
@@ -76,7 +77,7 @@ Definice sloupce: {% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock 
 Dostupné proměnné: value, row (entita)
 
 
-###Graf Table (ChartWidget):
+####Graf Table (ChartWidget):
 Speciální widget pro grafy (Google charts). 
     
     chartType - definice typu grafu z google charts.
