@@ -110,7 +110,7 @@ Speciální widget pro grafy (Google charts).
 
 **Vykreslení**
 
-widgetScript je sekce s javascriptem, který je dobré si upravit dle vlastních požadavků. 
+widgetScript je sekce s javascriptem. Pokud chceme použít jiný graf, konfiguraci či cokoliv jiného, zde to můžeme udělat. 
 
     {% block widgetScript %}
         <script>
