@@ -44,6 +44,88 @@ Custom šablona pro widget, která by měla dědit z widget layoutu.
 
 ###Widget layout:
 
-* widget_layout.html.twig
-* widget_table_layout.html.twig
-* widget_chart_layout.html.twig
+* widget_layout.html.twig  - obecní šablona
+* widget_table_layout.html.twig - šablona pro tabulky
+* widget_chart_layout.html.twig - šablona pro grafy
+
+
+
+###Widget Table (TableWidget):
+Speciální widget pro vykreslování tabulkových widgetů.
+   
+    $this->addColum("column", "column_name", "width");
+    $this->setData(array);
+
+
+    public function buildTable( array $attributes = [ ] )
+    {
+        $this->addColumn('id', '#', "10%"); 
+        $this->addColumn('name', 'Name');
+        $this->addColumn('createdAt', 'Created at');
+
+        $users = $this->em->getRepository('NecktieAppBundle:Product')->findLast( 5 );
+        $this->setData($users);
+    }
+
+**Vykreslování **
+
+Extend šablony: {% extends "TrinityWidgetsBundle::widget_table_layout.html.twig" %}
+
+Definice sloupce: {% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock %}
+
+Dostupné proměnné: value, row (entita)
+
+
+###Graf Table (ChartWidget):
+Speciální widget pro grafy (Google charts). 
+    
+    chartType - definice typu grafu z google charts.
+
+
+    public function buildChart( array $attributes = [ ] )
+    {
+        $context = $attributes;
+
+        $users   = $this->em->getRepository('NecktieAppBundle:User');
+        $expired = count($users->findBy(['expired' => true]));
+        $active  = count($users->findBy(['expired' => false]));
+        $banned  = count($users->findBy(['enabled' => false]));
+
+        $context['data'] = [ // data pro graf
+            ['Users', 'Status'],
+            ['Active',  $active ],
+            ['Expired', $expired],
+            ['Banned',  $banned]
+        ];
+
+        $context['options'] = [  // nastavení grafu
+            'title'  => 'Chart of active, expired and banned users',
+            'width'  => 465,
+            'height' => 345,
+            'legend' => [ "position" =>'bottom']
+        ];
+
+        return $context;
+    }
+
+**Vykreslení**
+
+widgetScript je sekce s javascriptem, který je dobré si upravit dle vlastních požadavků. 
+
+ {% block widgetScript %}
+        <script>
+            google.load("visualization", "1.1", {packages: ["corechart"]});
+            google.setOnLoadCallback(drawChart);
+
+            function drawChart() {
+
+                var data = google.visualization.arrayToDataTable(
+                        {{ data|json_encode|raw }}
+                );
+
+                var chart = new google.visualization.{{ chartType }}(document.getElementById('{{ widget.name }}'));
+                chart.draw(data, {{ options|json_encode|raw }});
+            }
+        </script>
+    {% endblock %}   
+ 
