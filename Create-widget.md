@@ -28,8 +28,19 @@ Widget je v základu třída (_dědící z AbstractWidgetu_), která je zadefino
 ##Nastavení:
 
 ###Titulek widgetu: 
+Titulek widgetu se zobrazí v záhlaví widgetu (viz layout widgetu)
 
     protected $title = "Last added products";
+
+###Typ widgetu:
+Typ widgetu definuje, kde se zobrazí.
+
+    protected $type = "dashboard";
+
+###Template:
+Custom šablona pro widget, která by měla dědit z widget layoutu. 
+
+     protected $template = "path/file.html.twig"
 
 ###Widget layout:
 
