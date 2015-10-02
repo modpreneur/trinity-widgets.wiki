@@ -1,5 +1,6 @@
 ##Widget dashboard:
 Dashboard je soupis uživatelských widgetů, které si může uživatel nastavit podle svých představ. 
+
 ![Dashboard](https://github.com/modpreneur/trinity-widgets/blob/dev/dashboard.png)
 
 Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako "dashboard". 
