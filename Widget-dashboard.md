@@ -1,8 +1,7 @@
 ##Widget dashboard:
-Dashboard je soupis uživatelských widgetů, které si může uživatel nastavit podle svých představ. 
+Dashboard je místem, který si uživatel nastavuje podle svých představ a jeho základním kamenem jsou widgety. Tyto widgety si nesou určitou velikost a pořadí, které definuje uživatel. 
 
 ![Dashboard](https://github.com/modpreneur/trinity-widgets/blob/dev/dashboard.png)
-
 
 ####Jak to funguje:
 Pokud chceme, aby každý uživatel měl možnost vlastní nástěnky, musíme od uživatele zjistit jaké widgety na své nástěnce má. Od toho je `IUserDashboard` interface, který definuje, že uživatel musí mít metody `getWidgetsDashboard` a `setWidgetsDashboard`, které se postarají o nastavení či vrácení instance `WidgetsDashboard`, která je nositelem všech uživatelských widgetů. 
@@ -20,3 +19,7 @@ Pokud chceme registrovat widget pro dashboard, tak nastavíme **typ** widgetu ja
 
 ###Mazatelné widgety:
 Třída s widgetem musí registrovat interface IRemovable. 
+
+
+###todo
+Velikost a pořadí widgetů zatím není implementováno.
