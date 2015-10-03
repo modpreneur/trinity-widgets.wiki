@@ -9,7 +9,7 @@ Pokud chceme, aby každý uživatel měl možnost vlastní nástěnky, musíme o
 
 
 ##Widgety na nástěnce
-Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako `dashboard`. Takto registrované widgety se pak zobrazí v nabídce na hlavní stránce, kde si je uživatel může zakliknout a zobrazit. 
+Pokud chceme registrovat widget pro dashboard, tak nastavíme **typ** widgetu jako `dashboard`. Takto registrované widgety se pak zobrazí v nabídce na hlavní stránce, kde si je uživatel může zakliknout a zobrazit. 
 
     // Custom_Widget.php
     protected $type = "dashboard"; 
