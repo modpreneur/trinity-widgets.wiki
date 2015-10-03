@@ -3,6 +3,12 @@ Dashboard je soupis uživatelských widgetů, které si může uživatel nastavi
 
 ![Dashboard](https://github.com/modpreneur/trinity-widgets/blob/dev/dashboard.png)
 
+
+####Jak to funguje:
+Pokud chceme, aby každý uživatel měl možnost vlastní nástěnky, musíme od uživatele zjistit jaké widgety na své nástěnce má. Od toho je `IUserDashboard` interface, který definuje, že uživatel musí mít metody `getWidgetsDashboard` a `setWidgetsDashboard`, které se postarají o nastavení či vrácení instance `WidgetsDashboard`, který je nositelem všech uživatelských widgetů. 
+
+
+##Widgety na nástěnce
 Pokud chceme registrovat widget pro dashboard, tak nastavíme typ widgetu jako `dashboard`. Takto registrované widgety se pak zobrazí v nabídce na hlavní stránce, kde si je uživatel může zakliknout a zobrazit. 
 
     // Custom_Widget.php
