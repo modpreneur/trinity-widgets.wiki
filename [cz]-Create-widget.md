@@ -77,7 +77,7 @@ Definice sloupce: `{% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock
 
 Dostupné proměnné: `value`, `row` (entita)
 
-Příklad vytvoření odkazu. 
+**Příklad vytvoření odkazu:**
 
     {% block widget_table_cell_COLUMN %} 
 
@@ -87,7 +87,7 @@ Příklad vytvoření odkazu.
 
 
 ####Graf Table (ChartWidget):
-Speciální widget pro grafy (Google charts). 
+Speciální widget pro grafy. [Google charts](https://developers.google.com/chart/). 
     
     chartType - definice typu grafu z google charts.
 
@@ -120,7 +120,7 @@ Speciální widget pro grafy (Google charts).
 
 **Vykreslení**
 
-widgetScript je sekce s javascriptem. Pokud chceme použít jiný graf, konfiguraci či cokoliv jiného, zde to můžeme udělat. 
+`WidgetScript` je blok s javascriptem. Pokud budete chtít použít jiný graf, konfiguraci či cokoliv jiného, zde máte tu možnost. 
 
     {% block widgetScript %}
         <script>
