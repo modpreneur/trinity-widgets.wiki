@@ -75,7 +75,15 @@ Extend šablony: `{% extends "TrinityWidgetsBundle::widget_table_layout.html.twi
 
 Definice sloupce: `{% block widget_table_cell_COLUMN %} {{ value }}  {% endBlock %}`
 
-Dostupné proměnné: value, row (entita)
+Dostupné proměnné: `value`, `row` (entita)
+
+Příklad vytvoření odkazu. 
+
+    {% block widget_table_cell_COLUMN %} 
+
+        <a href="{{ row.link}}"> {{ value }} </a>
+    
+    {% endBlock %}
 
 
 ####Graf Table (ChartWidget):
