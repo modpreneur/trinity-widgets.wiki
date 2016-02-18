@@ -20,6 +20,6 @@ Pokud chceme registrovat widget pro dashboard, tak nastavíme **typ** widgetu ja
 ###Mazatelné widgety:
 Třída s widgetem musí registrovat interface IRemovable. 
 
+###Widgety s možnou změnou velikosti
+Třída s widgetem musí obsahovat interface Resizable.
 
-###todo
-Velikost a pořadí widgetů zatím není implementováno.
