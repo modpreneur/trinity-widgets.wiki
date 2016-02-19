@@ -10,8 +10,15 @@ Widget je v základu třída (_dědící z `AbstractWidget`u_), která je zadefi
         // pokud použijeme vlastní šablonu, tak daná šablona musí dědit minimálně z: "TrinityWidgetsBundle::widget_table_layout.html.twig"
         protected $template = "@NecktieAdmin/Widgets/lastAddedProducts.html.twig"; 
  
+        //Widget musí mít konstruktor kde předá entity manager:
+          public function __construct( EntityManager $em )
+          {
+            $this->em = $em;
+          }
+         
+         //Nakonec je potřeba nastavit obsah:
          public function buildWidget( array $attributes = [ ] ){
-           // konfigurace widgetu - čary mary tu.
+            //Obsah Widgetu
          }
     }
 
@@ -25,7 +32,7 @@ Widget je v základu třída (_dědící z `AbstractWidget`u_), která je zadefi
            - { name:trinity.widget }
 
     // vypsaní widgetu v twigu.
-    {{ renderWidget('widget_name') }}
+    {{ renderWidget('widget_name'), alias: last_added_products }}
     
 
 ##Nastavení:
@@ -35,10 +42,6 @@ Titulek widgetu se zobrazí v záhlaví widgetu (viz layout widgetu)
 
     protected $title = "Last added products";
 
-####Typ widgetu:
-Typ widgetu definuje, kde se zobrazí.
-
-    protected $type = "dashboard";
 
 ####Template:
 Custom šablona pro widget, která by měla dědit z widget layoutu. 
