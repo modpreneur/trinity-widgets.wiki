@@ -1,5 +1,5 @@
 ## Vytvoření widgetu:
-Widget je v základu třída (_dědící z `AbstractWidget`u_), která je zadefinována v konfiguraci. 
+Widget je v základu třída (_dědící z `AbstractWidget`_), která je zadefinována v konfiguraci. 
 
     // LastProducts.php
     class LastProducts extends TableWidget{
@@ -10,14 +10,13 @@ Widget je v základu třída (_dědící z `AbstractWidget`u_), která je zadefi
         // pokud použijeme vlastní šablonu, tak daná šablona musí dědit minimálně z: "TrinityWidgetsBundle::widget_table_layout.html.twig"
         protected $template = "@NecktieAdmin/Widgets/lastAddedProducts.html.twig"; 
  
-        //Widget musí mít konstruktor kde předá entity manager:
-          public function __construct( EntityManager $em )
-          {
-            $this->em = $em;
-          }
+         public function __construct( EntityManager $em )
+         {
+           $this->em = $em;
+         }
          
          //Nakonec je potřeba nastavit obsah:
-         public function buildWidget( array $attributes = [ ] ){
+         public function buildTable( array $attributes = [ ] ){
             //Obsah Widgetu
          }
     }
@@ -30,10 +29,6 @@ Widget je v základu třída (_dědící z `AbstractWidget`u_), která je zadefi
        arguments: [@doctrine.orm.entity_manager]
        tags:
            - { name:trinity.widget }
-
-    // vypsaní widgetu v twigu.
-    {{ renderWidget('widget_name'), alias: last_added_products }}
-    
 
 ##Nastavení:
 
@@ -142,3 +137,34 @@ Speciální widget pro grafy. [Google charts](https://developers.google.com/char
         </script>
     {% endblock %}   
  
+
+
+####Widget Small (SmallWidget):
+Speciální neodstranitelný a neřesunutelný widget.
+   
+    public function buildSmall( array $attributes = [ ] )
+    {
+        $context = $attributes;
+
+        $allUsers=$this->em->getRepository('NecktieAppBundle:User')->count();
+        $thisMonthUsers=0;
+
+        foreach($this->em->getRepository('NecktieAppBundle:User')->lastLogin() as $lastLogin)
+        {
+            if($lastLogin['lastLogin'])
+                if( $lastLogin['lastLogin']->format('m')===date('m'))
+                    $thisMonthUsers++;
+        }
+        $context['titleCounter']=$thisMonthUsers;
+        $context['percent']=(($thisMonthUsers/$allUsers)*100);
+        $context['color'] = "#00bcd4";
+        $context['icon'] = "trinity trinity-money";
+        return $context;
+    }
+
+**Vykreslování**
+
+Extend šablony: `{% extends "TrinityWidgetsBundle::widget_small_layout.html.twig" %}`
+
+Povinné proměnné: `titleCounter`, `icon`, 'color', 'percent'
+
