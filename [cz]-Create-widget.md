@@ -28,7 +28,7 @@ Widget je v základu třída (_dědící z `AbstractWidget`_), která je zadefin
        class: Necktie\AdminBundle\Widgets\DashboardWidgets\LastProducts
        arguments: [@doctrine.orm.entity_manager]
        tags:
-           - { name:trinity.widget }
+           - { name:trinity.widget, alias: last_added_products }
 
 ##Nastavení:
 
