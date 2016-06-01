@@ -23,7 +23,7 @@ Widget je v základu třída (_dědící z `AbstractWidget`_), která je zadefin
 
 ## Zaregistrování: 
 
-    // services.yml
+    // widgets.yml
     necktie.last_added_products:
        class: Necktie\AdminBundle\Widgets\DashboardWidgets\LastProducts
        arguments: [@doctrine.orm.entity_manager]
