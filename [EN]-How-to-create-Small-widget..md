@@ -53,11 +53,11 @@
                `$context['icon'] = 'trinity trinity-icon'; // some icon (trinity or bowtie)`
                `return $context;`
            `}`
-       `}`
+          `}`
      
   2. Add widget to widgets.yaml  
-       `necktie.widget_name:`
-           `class: Necktie\AdminBundle\Widgets\SmallWidgets\WidgetName`
-           `arguments: ["@foo"]`
-           `tags:`
-               `- { name: trinity.widget, alias: widget_name }`
+          `necktie.widget_name:`
+              `class: Necktie\AdminBundle\Widgets\SmallWidgets\WidgetName`
+              `arguments: ["@foo"]`
+              `tags:`
+                  `- { name: trinity.widget, alias: widget_name }`
