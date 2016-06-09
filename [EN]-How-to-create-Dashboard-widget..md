@@ -1,7 +1,10 @@
 #Dashboard Widgets
-   For creating dashboardWidget are needed 2 or 3 things:
-      1. Create Php file in Necktie\AdminBundle\Widgets\DashboardWidgets
-        a) Table Widget 
+ For creating dashboardWidget are needed 2 or 3 things:
+
+ 1. Create Php file in Necktie\AdminBundle\Widgets\DashboardWidgets
+
+  a) Table Widget 
+
         ` <?php`
 
          `namespace Necktie\AdminBundle\Widgets\DashboardWidgets;`
@@ -19,6 +22,7 @@
 ***
 
 This part is optional and it depends if you are satisfied with basic template, if you skip this line, you dont need to follow step 3
+
             `protected $template = '@NecktieAdmin/Widgets/WidhetNameWidget.html.twig';`
 
 ***
@@ -38,6 +42,7 @@ This part is optional and it depends if you are satisfied with basic template, i
 ***
 
 Folowing part is setting of href, adding this part you make your widget title work as link to $routename
+
       `      /** @var string  */`
             `protected $routeName = 'route'; // route can look like "product", "user" and so on`
 
@@ -46,8 +51,10 @@ Folowing part is setting of href, adding this part you make your widget title wo
 
 
 ***
+Now we set displayed data
 
-`            /**`
+
+             `/**`
              `* ProjectsListWidget constructor.`
              `*`
              `* @param EntityManager $em`
@@ -57,21 +64,22 @@ Folowing part is setting of href, adding this part you make your widget title wo
                 `$this->em = $em;`
             `}`
 
-            /**
-             * @param array $attributes
-             *
-             * @return mixed
-             */
-            public function buildTable(array $attributes = [])
-            {
-                // sets which column will be displayed
-                $this->addColumn('id', '#', '13%');
-                $this->addColumn('createdAt', 'Created');
+            `/**`
+             `* @param array $attributes`
+             `*`
+             `* @return mixed`
+             `*/`
+            `public function buildTable(array $attributes = [])`
+            `{`
+                `// sets which column will be displayed`
+                `$this->addColumn('id', '#', '13%');`
+                `$this->addColumn('createdAt', 'Created');`
                
-                // sets where are we take those columns
-                $data = $this->em->getRepository('NecktieAppBundle:Entity')->MyFunction();
-                $this->setData($data);
-            }
-        }
+                `// sets where are we take those columns`
+                `$data = $this->em->getRepository('NecktieAppBundle:Entity')->MyFunction();`
+                `$this->setData($data);`
+            `}`
+        `}`
+
       2.
       3.
