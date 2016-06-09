@@ -57,7 +57,8 @@
      
   2. Add widget to widgets.yaml  
           `necktie.widget_name:`
-              `class: Necktie\AdminBundle\Widgets\SmallWidgets\WidgetName`
-              `arguments: ["@foo"]`
-              `tags:`
-                  `- { name: trinity.widget, alias: widget_name }`
+
+          `class: Necktie\AdminBundle\Widgets\SmallWidgets\WidgetName`
+          `arguments: ["@foo"]`
+          `tags:`
+            `- { name: trinity.widget, alias: widget_name }`
