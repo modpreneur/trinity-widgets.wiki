@@ -1,9 +1,9 @@
 #Menu:
 ##EN: 
 
-####[How to crate small widget](%5BEN%5D-How-to-create-Small-widget.)
+####[How to create small widget](%5BEN%5D-How-to-create-Small-widget.)
 
-####[How to crate dashboard widget](%5BEN%5D-How-to-create-Dashboard-widget.)
+####[How to create dashboard widget](%5BEN%5D-How-to-create-Dashboard-widget.)
 
 ##CZ:
 
